@@ -1,60 +1,90 @@
-# REScue Paw
+# 🐾 REScue Paw
 
-REScue Paw is a comprehensive web application designed to connect citizens, volunteers, NGOs, and veterinarians to support animal welfare. The platform facilitates reporting street pet emergencies, coordinating food donations, and managing pet adoptions.
+> **Empowering Communities to Save, Support, and Shelter Street Animals.**
+
+REScue Paw is a full-stack, responsive web application designed to bridge the gap between citizens, volunteers, NGOs, and veterinarians. From reporting street animal emergencies and coordinating food banks to facilitating pet adoptions, this platform provides a centralized hub for animal welfare.
 
 ---
 
-## Core Features
+## ✨ Key Features
 
-The application provides distinct interfaces and dashboards based on user roles (Citizen, Volunteer, NGO, Vet) and includes the following primary modules:
+The application dynamically adapts to four distinct user roles: **CITIZEN**, **VOLUNTEER**, **NGO**, and **VET**.
 
-| Feature | Description |
+### 🚨 Emergency Response
+* **Report Emergencies:** Citizens can log emergency reports for injured or at-risk street animals[cite: 5].
+* **Real-time Status Updates:** Track rescue operations from "Queued" to "Rescued" and "Treated"[cite: 5]. 
+* **Responder Dashboard:** NGOs and Volunteers get a dedicated dashboard to accept, update, or decline incoming cases[cite: 5].
+
+### 🍲 Food Bank & Donations
+* **Donate Food:** Citizens can pledge food donations through a dedicated portal[cite: 5].
+* **Claim Donations:** Volunteers and NGOs can view available donations and claim them for local distribution[cite: 5].
+
+### 🏡 Pet Adoption
+* **Adoption Listings:** Treated animals can be transitioned directly from the emergency queue to the adoption portal[cite: 5].
+* **Adoption Applications:** Users can view pet profiles (including details like breed, health status, and adoption fee) and submit adoption requests[cite: 5].
+
+### 🤖 AI Support & Localization
+* **Chat Assistant:** An integrated Gemini-powered AI chat assistant provides instant help and guidance[cite: 5].
+* **Multi-Language:** Built-in `LanguageProvider` ensures accessibility across different languages[cite: 5].
+* **Offline/Demo Fallbacks:** Robust local storage mechanisms allow the app to function in a demo state even without an active network connection[cite: 5].
+
+---
+
+## 🛠️ Tech Stack & Architecture
+
+### Frontend
+* **React & Vite:** Fast, modern rendering and build tooling[cite: 9, 10].
+* **Tailwind CSS:** Utility-first styling with custom theme colors (Emerald & Amber) defined in the root stylesheet[cite: 9].
+* **React Router:** Handles complex routing, protected routes, and role-based navigation[cite: 5].
+* **Lucide React:** Beautiful, consistent iconography.
+
+### Backend & Database (Firebase)
+* **Authentication:** Seamless user login and registration[cite: 5].
+* **Firestore:** Real-time NoSQL database.
+
+---
+
+## 📂 Core Project Files
+
+The repository is structured around several critical configuration and entry files:
+
+| File Name | Description |
 | :--- | :--- |
-| **Emergency Reporting** | Allows users to report animal emergencies, track status, and coordinate rescue efforts. |
-| **Role-Based Dashboards** | Customized views for Citizens to track their cases and for Responders to manage incoming queues. |
-| **Food Bank & Donations** | A system for citizens to donate pet food and for NGOs/Volunteers to claim and distribute it. |
-| **Pet Adoption** | A dedicated portal to list treated animals for adoption and process adoption applications. |
-| **AI Chat Assistant** | An integrated Gemini-powered assistant to provide immediate guidance and support. |
-| **Multi-Language Support** | Built-in context provider to support localization across the application. |
+| **`index.html`** | The main HTML entry point that loads custom fonts (Plus Jakarta Sans), Tailwind CSS, and custom animations[cite: 9]. |
+| **`index.tsx`** | The React DOM rendering root that bootstraps the application within StrictMode[cite: 10]. |
+| **`App.tsx`** | The core application router and state manager, handling Firebase Auth listeners, local storage fallbacks, and layout rendering[cite: 5]. |
+| **`firestore.rules`** | Security definitions ensuring OTPs are only accessible via a server secret, and user documents are protected by owner/admin privileges. |
+| **`firebase-blueprint.json`** | Defines the data schema, explicitly outlining the structure for `otps` and `users` collections[cite: 7]. |
+| **`firebase-applet-config.json`** | Stores the Firebase client initialization credentials (Project ID, Auth Domain, API Key)[cite: 6]. |
+| **`.gitignore`** | Keeps the repository clean by excluding `node_modules`, `dist` builds, standard log files, and editor caches like `.vscode`[cite: 4]. |
 
 ---
 
-## Tech Stack
+## 🚀 Getting Started
 
-| Technology | Purpose |
-| :--- | :--- |
-| **React & Vite** | Frontend library and build tool for fast rendering and development. |
-| **TypeScript** | Strongly typed programming language for better maintainability. |
-| **Tailwind CSS** | Utility-first CSS framework for responsive and modern styling. |
-| **Firebase** | Backend infrastructure handling Authentication, Firestore database, and Storage. |
-| **Google Gemini API** | Powers the intelligent chat assistant for users. |
-| **Lucide React** | Icon library used throughout the UI components. |
+Follow these steps to set up the development environment locally.
 
----
+### 1. Prerequisites
+Ensure you have Node.js and a package manager (npm, yarn, or pnpm) installed. 
 
-## Database Architecture
-
-The application utilizes Firebase Firestore with specific security rules and schemas to protect user data. [cite_start]The database models an `otps` collection (containing email, otp, expiration, and creation timestamps) and a `users` collection (containing uid, email, and creation timestamps)[cite: 4, 5]. 
-
-### Security Rules
-* [cite_start]**OTP Collection:** OTPs are strictly managed and only accessible by the server using a specific secret key[cite: 12, 13].
-* [cite_start]**User Collection:** User documents can only be created or modified by the authenticated owner of the document[cite: 14].
-* [cite_start]**Admin Access:** Deletion of user records is restricted to authenticated users with admin privileges[cite: 15].
-* [cite_start]**Helper Functions:** Custom rules validate authentication status, document ownership, and required payload fields[cite: 6, 7, 8, 9, 10, 11].
-
----
-
-## Getting Started
-
-### Prerequisites
-* Node.js and npm (or yarn/pnpm) installed on your machine.
-* A Firebase account with a configured project.
-* API keys for Google Gemini and Resend.
-
-### Installation
-
-1. **Clone the repository:**
-   ```bash
-   git clone <your-repo-url>
-   cd rescue-paw
-   
+### 2. Clone and Install
+```bash
+git clone [https://github.com/your-username/rescue-paw.git](https://github.com/your-username/rescue-paw.git)
+cd rescue-paw
+npm install
+3. Environment Configuration
+The project relies on strict environment variable management for API keys and database credentials. You will interact with the following files:
+.env.example: Use this as your template. It outlines required keys like the GEMINI_API_KEY.  
+.env: Create this file to store your primary environment variables, including API_KEY, GEMINI_API_KEY, and standard Vite Firebase configurations (VITE_FIREBASE_API_KEY, VITE_FIREBASE_PROJECT_ID, etc.).
+.env.local: Use this for local-only secrets that should never be pushed to version control, such as your RESEND_API_KEY (for OTP emails) and FIREBASE_SERVICE_ACCOUNT_BASE64.
+4. Run the Development Server
+Bash
+npm run dev
+The application will boot up at your local Vite port with the splash screen sequence enabled
+🛡️ Data Security & Privacy
+Data integrity is handled strictly via Firestore security protocols:
+OTP Verification: The /otps/{otpId} documents require a specific _serverSecret matching "ai-studio-secret-key" to be read or created.
+User Profiles: The /users/{userId} path ensures users can only read authenticated data and can only create/update documents that match their own uid. 
+Admins can perform bulk deletions[cite: 8].  
+Privacy Mode: Users can opt to run the app in "Private Mode," which disables local storage caching of reports and donations[cite: 5].
+Built with ❤️ for animals.
