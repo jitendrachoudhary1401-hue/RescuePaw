@@ -60,31 +60,4 @@ The repository is structured around several critical configuration and entry fil
 
 ---
 
-## 🚀 Getting Started
-
-Follow these steps to set up the development environment locally.
-
-### 1. Prerequisites
-Ensure you have Node.js and a package manager (npm, yarn, or pnpm) installed. 
-
-### 2. Clone and Install
-```bash
-git clone [https://github.com/your-username/rescue-paw.git](https://github.com/your-username/rescue-paw.git)
-cd rescue-paw
-npm install
-3. Environment Configuration
-The project relies on strict environment variable management for API keys and database credentials. You will interact with the following files:
-.env.example: Use this as your template. It outlines required keys like the GEMINI_API_KEY.  
-.env: Create this file to store your primary environment variables, including API_KEY, GEMINI_API_KEY, and standard Vite Firebase configurations (VITE_FIREBASE_API_KEY, VITE_FIREBASE_PROJECT_ID, etc.).
-.env.local: Use this for local-only secrets that should never be pushed to version control, such as your RESEND_API_KEY (for OTP emails) and FIREBASE_SERVICE_ACCOUNT_BASE64.
-4. Run the Development Server
-Bash
-npm run dev
-The application will boot up at your local Vite port with the splash screen sequence enabled
-🛡️ Data Security & Privacy
-Data integrity is handled strictly via Firestore security protocols:
-OTP Verification: The /otps/{otpId} documents require a specific _serverSecret matching "ai-studio-secret-key" to be read or created.
-User Profiles: The /users/{userId} path ensures users can only read authenticated data and can only create/update documents that match their own uid. 
-Admins can perform bulk deletions[cite: 8].  
-Privacy Mode: Users can opt to run the app in "Private Mode," which disables local storage caching of reports and donations[cite: 5].
 Built with ❤️ for animals.
